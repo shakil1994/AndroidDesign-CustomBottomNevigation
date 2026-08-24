@@ -18,6 +18,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NIDOCR">
         <activity
+            android:name=".SecondCustomBottomNavigationActivity"
+            android:exported="false" />
+        <activity
             android:name=".CustomBottomActivity"
             android:exported="false" />
         <activity
@@ -39,7 +42,7 @@
             android:name=".MainActivity"
             android:exported="false" />
         <activity
-            android:name=".SecondCustomBottomNavigationActivity"
+            android:name=".ReceiptDownloadActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -62,6 +65,18 @@
             android:name="com.yalantis.ucrop.UCropActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+
+<!--        <provider-->
+<!--            android:name="androidx.core.content.FileProvider"-->
+<!--            android:authorities="${applicationId}.fileprovider"-->
+<!--            android:exported="false"-->
+<!--            android:grantUriPermissions="true">-->
+
+<!--            <meta-data-->
+<!--                android:name="android.support.FILE_PROVIDER_PATHS"-->
+<!--                android:resource="@xml/file_paths" />-->
+
+<!--        </provider>-->
     </application>
 
 </manifest>

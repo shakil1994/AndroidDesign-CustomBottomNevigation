@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+
+    <!-- Arrow -->
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M14,3 L18,3 L18,19 L23,14 L26,17 L16,27 L6,17 L9,14 L14,19 Z" />
+
+    <!-- Bottom tray -->
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5,25 L9,25 L9,27 L23,27 L23,25 L27,25 L27,28 Q27,30 25,30 L7,30 Q5,30 5,28 Z" />
+
+</vector>

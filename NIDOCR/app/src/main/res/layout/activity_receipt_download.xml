@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_receipt"
+    tools:context=".ReceiptDownloadActivity">
+
+<!--    <androidx.core.widget.NestedScrollView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:fillViewport="true">-->
+<!--        -->
+<!--    </androidx.core.widget.NestedScrollView>-->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- ==============================
+         CLOSE BUTTON
+         ============================== -->
+
+        <ImageButton
+            android:id="@+id/ivClose"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_circle_button"
+            android:padding="17dp"
+            android:src="@drawable/ic_close"
+            android:contentDescription="Close"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <!-- ==============================
+             DOWNLOAD BUTTON
+             ============================== -->
+
+        <ImageButton
+            android:id="@+id/ivDownload"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginTop="22dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_circle_button"
+            android:padding="17dp"
+            android:src="@drawable/ic_download"
+            android:contentDescription="Download"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <!-- ==============================
+             LEFT LOGO
+             ============================== -->
+
+        <ImageView
+            android:id="@+id/ivLogoLeft"
+            android:layout_width="105dp"
+            android:layout_height="105dp"
+            android:layout_marginTop="92dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/edu_one_logo"
+            android:contentDescription="EDU ONE"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <!-- ==============================
+             RIGHT LOGO
+             ============================== -->
+
+        <ImageView
+            android:id="@+id/ivLogoRight"
+            android:layout_width="105dp"
+            android:layout_height="105dp"
+            android:layout_marginTop="92dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/edu_one_logo"
+            android:contentDescription="EDU ONE"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+
+        <!-- ==============================
+             RECEIPT TITLE
+             ============================== -->
+
+        <TextView
+            android:id="@+id/tvReceipt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="RECEIPT"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivLogoLeft" />
+
+
+        <!-- ==============================
+             TOP DASHED LINE
+             ============================== -->
+
+        <com.blackbirds.nidocr.Helper.DashedLineView
+            android:id="@+id/topLine"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="18dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvReceipt" />
+
+
+        <!-- ==============================
+             BILL INFORMATION
+             ============================== -->
+
+        <TextView
+            android:id="@+id/tvBillInformation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="7dp"
+            android:text="Bill Information"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topLine" />
+
+
+        <!-- ==============================
+             SECOND DASHED LINE
+             ============================== -->
+
+        <com.blackbirds.nidocr.Helper.DashedLineView
+            android:id="@+id/billLine"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="18dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvBillInformation" />
+
+
+        <!-- ==============================
+             RECEIPT TABLE
+             ============================== -->
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/receiptTable"
+            android:layout_width="0dp"
+            android:layout_height="216dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginEnd="18dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/billLine">
+
+
+            <!-- ==============================
+                 VERTICAL DIVIDER
+                 ============================== -->
+
+            <com.blackbirds.nidocr.Helper.DashedLineView
+                android:id="@+id/verticalLine"
+                android:layout_width="2dp"
+                android:layout_height="0dp"
+                app:orientation="vertical"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+
+            <!-- ==============================
+                 LABELS
+                 ============================== -->
+
+            <TextView
+                android:id="@+id/tvWalletLabel"
+                style="@style/ReceiptLabel"
+                android:text="OK Wallet Number"
+                app:layout_constraintEnd_toStartOf="@id/verticalLine"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvEmsLabel"
+                style="@style/ReceiptLabel"
+                android:text="EMS ID"
+                app:layout_constraintEnd_toStartOf="@id/verticalLine"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvWalletLabel" />
+
+            <TextView
+                android:id="@+id/tvStudentLabel"
+                style="@style/ReceiptLabel"
+                android:text="Student Name"
+                app:layout_constraintEnd_toStartOf="@id/verticalLine"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvEmsLabel" />
+
+            <TextView
+                android:id="@+id/tvTransactionLabel"
+                style="@style/ReceiptLabel"
+                android:text="Transaction ID"
+                app:layout_constraintEnd_toStartOf="@id/verticalLine"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvStudentLabel" />
+
+            <TextView
+                android:id="@+id/tvDateLabel"
+                style="@style/ReceiptLabel"
+                android:text="Date &amp; Time"
+                app:layout_constraintEnd_toStartOf="@id/verticalLine"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvTransactionLabel" />
+
+            <TextView
+                android:id="@+id/tvAmountLabel"
+                style="@style/ReceiptLabel"
+                android:text="Transaction Amount"
+                app:layout_constraintEnd_toStartOf="@id/verticalLine"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvDateLabel" />
+
+
+            <!-- ==============================
+                 VALUES
+                 ============================== -->
+
+            <TextView
+                android:id="@+id/tvWallet"
+                style="@style/ReceiptValue"
+                android:text="01313799237"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/verticalLine"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/tvEms"
+                style="@style/ReceiptValue"
+                android:text="202090"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/verticalLine"
+                app:layout_constraintTop_toBottomOf="@id/tvWallet" />
+
+            <TextView
+                android:id="@+id/tvStudent"
+                style="@style/ReceiptValue"
+                android:text="MD. SHAKHAWAT HOSSEN"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/verticalLine"
+                app:layout_constraintTop_toBottomOf="@id/tvEms" />
+
+            <TextView
+                android:id="@+id/tvTransaction"
+                style="@style/ReceiptValue"
+                android:text="722465234653276"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/verticalLine"
+                app:layout_constraintTop_toBottomOf="@id/tvStudent" />
+
+            <TextView
+                android:id="@+id/tvDate"
+                style="@style/ReceiptValue"
+                android:text="04-08-2026 10:51 AM"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/verticalLine"
+                app:layout_constraintTop_toBottomOf="@id/tvTransaction" />
+
+            <TextView
+                android:id="@+id/tvAmount"
+                style="@style/ReceiptValue"
+                android:text="1000 TK"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/verticalLine"
+                app:layout_constraintTop_toBottomOf="@id/tvDate" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <!-- ==============================
+             BOTTOM DASHED LINE
+             ============================== -->
+
+        <com.blackbirds.nidocr.Helper.DashedLineView
+            android:id="@+id/bottomLine"
+            android:layout_width="0dp"
+            android:layout_height="2dp"
+            android:layout_marginStart="18dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginEnd="18dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/receiptTable" />
+
+
+        <!-- ==============================
+             FOOTER MESSAGE
+             ============================== -->
+
+        <TextView
+            android:id="@+id/tvGenerated"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="This is a System Generated Digital Receipt."
+            android:textColor="@android:color/white"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/bottomLine" />
+
+
+        <TextView
+            android:id="@+id/tvSignature"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No Signature is Required"
+            android:textColor="#B7B7B7"
+            android:textSize="19sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvGenerated" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
