@@ -347,6 +347,7 @@ class ReceiptDownloadActivity : AppCompatActivity() {
 
 
     private fun shareReceipt() {
+        hideReceiptButtons()
 
         val bitmap = createReceiptBitmap()
 
@@ -414,6 +415,9 @@ class ReceiptDownloadActivity : AppCompatActivity() {
                 "Unable to share receipt",
                 Toast.LENGTH_SHORT
             ).show()
+        }
+        finally {
+            showReceiptButtons()
         }
     }
 
